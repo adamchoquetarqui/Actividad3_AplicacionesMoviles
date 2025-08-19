@@ -26,7 +26,6 @@ export class Guide {
         element: document.querySelector('#key-selector-container'),
         title: 'Temas favoritos',
         intro: 'É possível associar um tema a uma tecla do teclado. Clique em um dos temas abaixo e pressione uma tecla para associar.',
-        position: 'right',
         tooltipClass: 'custom-tooltip',
         highlightClass: 'custom-highlight'
       },

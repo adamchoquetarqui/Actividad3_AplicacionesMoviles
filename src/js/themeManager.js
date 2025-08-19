@@ -50,7 +50,10 @@ export class ThemeManager {
 
   setKeyForTheme(selector, key) {
     selector.setAttribute('data-chosen-key', key)
-    selector.textContent = key.toUpperCase()
+    // Mantém o rótulo visual como o número do tema, evitando exibir textos como "ARROWRIGHT"
+    selector.textContent = selector.getAttribute('data-key')
+    // Adiciona a tecla atribuída como tooltip
+    selector.setAttribute('title', `Tecla: ${key.toUpperCase()}`)
     localStorage.setItem(selector.getAttribute('data-key'), key)
   }
 
@@ -58,6 +61,7 @@ export class ThemeManager {
     this.#keySelectors.forEach(selector => {
       selector.removeAttribute('data-chosen-key')
       selector.textContent = selector.getAttribute('data-key')
+      selector.removeAttribute('title')
       localStorage.removeItem(selector.getAttribute('data-key'))
     })
   }
